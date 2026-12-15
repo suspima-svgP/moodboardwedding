@@ -1,0 +1,658 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Wedding moodboard</title>
+<meta name="claude:search" content="Moodboard pernikahan yang bisa diedit: unggah foto ke setiap kotak, ganti warna latar, teks dan judul, ketik ulang semua catatan, lalu unduh sebagai file HTML. Berisi bagian tema, palet warna, make up, busana akad dan resepsi, dekorasi, seserahan, dan fotografi. Mirip papan inspirasi atau mood board pernikahan.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style id="app-css">
+/* Layout: toolbar sticky di atas, board bertumpuk vertikal seperti halaman PDF; tiap bagian grid 12 kolom */
+:root{
+  --ui-bg:#F2F4F6; --ui-fg:#1A1D21; --ui-mute:#566170; --ui-panel:#FFFFFF; --ui-line:#D3D9E0;
+  --ui-accent:#2F5D8A; --ui-accent-fg:#FFFFFF;
+  --f-head:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --f-ui:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ui-bg:#14171B; --ui-fg:#E7EAEE; --ui-mute:#9AA5B1; --ui-panel:#1E2329; --ui-line:#333B44;
+    --ui-accent:#7FB0E0; --ui-accent-fg:#0E1620; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ui-bg:#14171B; --ui-fg:#E7EAEE; --ui-mute:#9AA5B1; --ui-panel:#1E2329; --ui-line:#333B44;
+  --ui-accent:#7FB0E0; --ui-accent-fg:#0E1620; color-scheme:dark;
+}
+html,body{margin:0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+  background:var(--ui-bg);color:var(--ui-fg);font:14px/1.45 var(--f-ui);
+  padding-block:0 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--ui-bg)}
+img{max-width:100%}
+button{font:inherit}
+.wrap{max-width:880px;margin:0 auto}
+
+/* Toolbar */
+.bar{
+  background:var(--ui-panel);border:1px solid var(--ui-line);border-radius:10px;
+  margin-block:12px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;z-index:21;
+}
+@media (min-width:720px){.bar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px)}}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
+.grp>.lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ui-mute)}
+.chip,.btn{
+  min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--ui-line);
+  background:var(--ui-panel);color:var(--ui-fg);cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:500;
+}
+.chip:hover,.btn:hover{border-color:var(--ui-accent)}
+.btn.primary{background:var(--ui-accent);color:var(--ui-accent-fg);border-color:var(--ui-accent)}
+.btn[aria-pressed="true"]{background:var(--ui-accent);color:var(--ui-accent-fg);border-color:var(--ui-accent)}
+.btn.warn{border-color:var(--ui-fg)}
+.dot{width:16px;height:16px;border-radius:50%;border:1px solid var(--ui-mute);display:inline-block}
+.clr{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-weight:500}
+.clr input{width:40px;height:40px;padding:2px;border:1px solid var(--ui-line);border-radius:8px;background:var(--ui-panel);cursor:pointer}
+:where(button,input,[contenteditable]):focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
+.status{font-size:13px;color:var(--ui-mute);flex:1 1 220px;min-width:0}
+.hint{font-size:13px;color:var(--ui-mute);margin:0 0 12px}
+
+/* Board */
+#board{
+  --bg:#FFFFFF;--ink:#3B3A33;--head:#3B3A33;
+  --soft:rgba(59,58,51,.07);--soft2:rgba(59,58,51,.12);--soft3:rgba(59,58,51,.18);
+  --edge:rgba(59,58,51,.38);--rule:rgba(59,58,51,.18);
+  background:var(--bg);color:var(--ink);font-family:var(--f-head);
+  border:1px solid var(--ui-line);
+}
+.sec{position:relative;padding:36px clamp(16px,5vw,44px) 40px;border-bottom:2px solid var(--rule)}
+.sec:last-child{border-bottom:0}
+.title{margin:0 0 22px;font:italic 500 clamp(26px,5vw,34px)/1.1 var(--f-head);color:var(--head);padding-right:110px;text-wrap:balance}
+.part{padding-block:44px 30px}
+.part .title{font-size:clamp(34px,7vw,52px);margin:0;padding-right:0}
+.part .sub{font:600 12px/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);opacity:.75;margin:14px 0 0}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px 18px;align-items:start}
+.it{grid-column:span var(--c);min-width:0}
+@media (max-width:640px){.it{grid-column:span var(--cm)}}
+.cap{margin:10px 0 0;font:500 17px/1.4 var(--f-head);white-space:pre-wrap;overflow-wrap:anywhere}
+.txt{margin:0;font:500 17px/1.45 var(--f-head);white-space:pre-wrap;overflow-wrap:anywhere}
+.al-center{text-align:center}.al-right{text-align:right}
+.ed{border-radius:3px}
+.ed:empty::before{content:attr(data-ph);opacity:.5;font-style:italic}
+#board:not(.preview) .ed:hover{background:var(--soft)}
+#board:not(.preview) .ed:focus{outline:1px solid var(--edge);outline-offset:3px;background:var(--soft)}
+
+/* Foto */
+.slot{position:relative;width:100%;max-width:100%}
+.slot-btn{
+  position:absolute;inset:0;width:100%;height:100%;margin:0;padding:10px;border:1px dashed var(--edge);border-radius:2px;
+  background:var(--soft);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  font:500 12px/1.3 var(--f-ui);text-align:center;overflow:hidden;
+}
+.slot-btn:hover{border-style:solid;background:var(--soft2)}
+.slot-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.slot.drag .slot-btn{border-style:solid;background:var(--soft3)}
+.slot-btn svg{width:22px;height:22px;opacity:.8}
+.slot-btn .l2{opacity:.8;font-weight:400}
+.slot.filled .slot-btn{border:0;padding:0;background:transparent}
+.slot-btn img{width:100%;height:100%;object-fit:cover;display:block}
+.slot-rm{
+  position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(20,20,20,.72);color:#fff;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;opacity:0;
+}
+.slot:hover .slot-rm,.slot-rm:focus-visible{opacity:1}
+@media (hover:none){.slot-rm{opacity:1}}
+
+/* Palet */
+.pal-full{display:flex;flex-direction:column;gap:12px}
+.pal-row{display:flex;align-items:center;gap:14px}
+.sw{display:block;border:1px solid var(--edge)}
+.pal-row .sw{width:56px;height:56px;flex:none;position:relative;cursor:pointer;border-radius:2px}
+.pal-row .sw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.pal-row .sw:focus-within{outline:2px solid var(--ink);outline-offset:3px}
+.pal-name{font:500 24px/1.1 var(--f-head);margin:0}
+.pal-hex{font:500 12px/1 var(--f-ui);opacity:.85;margin:5px 0 0;letter-spacing:.04em}
+.pal-strip{display:flex;flex-direction:column}
+.pal-strip .sw{height:44px;border-radius:0}
+.pal-strip .sw+.sw{border-top:0}
+
+/* Sampul */
+.cover{padding-block:44px 48px}
+.cover-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+.cover-text{grid-column:span 7}.cover-photo{grid-column:span 5}
+@media (max-width:640px){.cover-text,.cover-photo{grid-column:span 12}}
+.cover h1{margin:0;font:italic 500 clamp(44px,10vw,76px)/1 var(--f-head);color:var(--head);text-wrap:balance}
+.cover .names{margin:22px 0 0;font:500 clamp(24px,4.5vw,32px)/1.2 var(--f-head)}
+.cover .date{margin:12px 0 0;font:500 13px/1.4 var(--f-ui);letter-spacing:.18em;text-transform:uppercase}
+
+/* Kontrol bagian */
+.sec-tools{position:absolute;top:14px;right:14px;display:flex;gap:6px;opacity:.0;transition:opacity .15s}
+.sec:hover .sec-tools,.sec:focus-within .sec-tools{opacity:1}
+@media (hover:none){.sec-tools{opacity:1}}
+.sec-tools button{
+  width:36px;height:36px;border-radius:6px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);
+  font:500 16px/1 var(--f-ui);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;
+}
+.sec-tools button.confirm{width:auto;padding:0 10px;font-size:12px;font-weight:600}
+.sec-tools button:disabled{opacity:.35;cursor:default}
+.sec-tools button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#board.preview .sec-tools,#board.preview .slot-rm{display:none}
+#board.preview .ed:empty::before{content:none}
+#board.preview .slot-btn{pointer-events:none}
+#board.preview .slot:not(.filled) .slot-btn{border-color:transparent}
+#board.preview .slot:not(.filled) .slot-btn>*{display:none}
+#board.preview .pal-row .sw{cursor:default}
+#board.preview .pal-row .sw input{display:none}
+
+.add-row{max-width:880px;margin:16px auto 0;display:flex;justify-content:center}
+.add-row[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.sec-tools{transition:none}}
+</style>
+
+<div id="app">
+  <div class="wrap">
+    <div class="bar" role="toolbar" aria-label="Pengaturan moodboard">
+      <div class="grp" role="group" aria-label="Gaya warna">
+        <span class="lbl">Gaya</span>
+        <button type="button" class="chip" data-preset="putih"><span class="dot" style="background:#FFFFFF"></span>Putih</button>
+        <button type="button" class="chip" data-preset="ivory"><span class="dot" style="background:#F7F1E3"></span>Ivory</button>
+        <button type="button" class="chip" data-preset="olive"><span class="dot" style="background:#6B6A3F"></span>Olive</button>
+        <button type="button" class="chip" data-preset="navy"><span class="dot" style="background:#1E2B4D"></span>Navy</button>
+        <button type="button" class="chip" data-preset="mocha"><span class="dot" style="background:#5B4636"></span>Mocha</button>
+      </div>
+      <div class="grp" role="group" aria-label="Warna sendiri">
+        <label class="clr" for="c-bg"><input type="color" id="c-bg" value="#FFFFFF">Latar</label>
+        <label class="clr" for="c-ink"><input type="color" id="c-ink" value="#3B3A33">Teks</label>
+        <label class="clr" for="c-head"><input type="color" id="c-head" value="#3B3A33">Judul</label>
+      </div>
+      <div class="grp">
+        <button type="button" class="btn" id="b-preview" aria-pressed="false">Pratinjau</button>
+        <button type="button" class="btn primary" id="b-pdf" hidden>Unduh PDF</button>
+        <button type="button" class="btn" id="b-export" hidden>Unduh HTML</button>
+        <button type="button" class="btn warn" id="b-reset">Atur ulang</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+    <p class="hint">Klik kotak untuk memilih foto (boleh beberapa sekaligus) atau seret foto ke kotaknya. Klik teks mana pun untuk mengetik ulang.</p>
+    <main id="board" aria-label="Wedding moodboard"></main>
+    <div class="add-row" id="add-row"><button type="button" class="btn" id="add-sec">+ Tambah bagian</button></div>
+  </div>
+</div>
+<script type="application/json" id="seed">null</script>
+<script id="app-js">
+(function(){
+'use strict';
+var FONTS='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&display=swap';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function el(tag,attrs){
+  var n=document.createElement(tag);
+  if(attrs){for(var k in attrs){ if(attrs[k]===null||attrs[k]===undefined) continue; if(k==='class') n.className=attrs[k]; else n.setAttribute(k,attrs[k]); }}
+  for(var i=2;i<arguments.length;i++){var c=arguments[i]; if(c==null) continue; n.appendChild(typeof c==='string'?document.createTextNode(c):c);}
+  return n;
+}
+
+var app=$('#app'), board=$('#board'), statusEl=$('#status');
+var SHELL=app.innerHTML;           // markup awal, dipakai saat ekspor
+var BASE_STATUS='Tersimpan otomatis di browser ini. Unduh HTML untuk salinan lengkap dengan foto.';
+var PRESETS={
+  putih:{bg:'#FFFFFF',ink:'#3B3A33',head:'#3B3A33'},
+  ivory:{bg:'#F7F1E3',ink:'#3B3A33',head:'#3B3A33'},
+  olive:{bg:'#6B6A3F',ink:'#F4ECDA',head:'#F4ECDA'},
+  navy:{bg:'#1E2B4D',ink:'#F4ECDA',head:'#F4ECDA'},
+  mocha:{bg:'#5B4636',ink:'#F4ECDA',head:'#F4ECDA'}
+};
+
+/* ---------- Template bawaan ---------- */
+function P(id,label,c,ar,cap){return {k:'p',id:id,label:label,c:c,ar:ar,cap:cap==null?null:cap}}
+function T(id,text,c,align){return {k:'t',id:id,text:text,c:c,align:align||'left'}}
+function PAL(id,c,mode){return {k:'pal',id:id,c:c,mode:mode}}
+function defaultState(){
+  return {
+    v:1,
+    theme:{bg:'#FFFFFF',ink:'#3B3A33',head:'#3B3A33'},
+    palette:[{name:'Putih',hex:'#FFFFFF'},{name:'Ivory',hex:'#F4ECDA'},{name:'Champagne',hex:'#D9CBAA'},{name:'Sage',hex:'#9AA37F'}],
+    texts:{}, photos:{},
+    sections:[
+      {id:'cover',kind:'cover',title:'Moodboard Wedding',items:[]},
+      {id:'tema',title:'Tema & Konsep Utama',items:[
+        P('tema-a','Dekor pelaminan',4,'4/3','Dekor pelaminan lebih dominan putih'),
+        P('tema-b','Attire resepsi',3,'3/4','Attire Resepsi, nuansa warna utama tema'),
+        PAL('tema-pal',2,'strip'),
+        P('tema-c','Attire akad',3,'3/4','Attire Akad, nuansa putih dengan melati dan mahkota kecil atau siger Sunda')]},
+      {id:'palet',title:'Color palette',items:[
+        P('pal-a','Foto inspirasi warna',4,'1/1','Inspirasi busana'),
+        P('pal-b','Tekstur kain',3,'3/4','Bahan & tekstur'),
+        PAL('pal-full',5,'full')]},
+      {id:'makeup',title:'Make Up',items:[
+        P('mk-a','Make up look 1',4,'3/4'),P('mk-b','Make up look 2',4,'3/4'),P('mk-c','Make up look 3',4,'3/4'),
+        T('mk-t','• Make Up Look • Eyeshadow coklat dan glitter. Alis jangan terlalu mengikuti bentuk asli (jangan terlalu lengkung). Blush warm tone, bronzer secukupnya, lipstik coklat nude.',12,'center')]},
+      {id:'nail',title:'Nail Art & Henna',items:[
+        T('nl-t','• Nail art dominan senada palet\n• Henna warna champagne, motif simple',4),
+        P('nl-a','Nail art',4,'3/4'),P('nl-b','Henna',4,'3/4')]},
+      {id:'akad',title:'Attire Akad',items:[
+        P('ak-a','Busana akad pengantin',4,'2/3'),
+        T('ak-t1','Aksesoris kepala seperti pada gambar, dilengkapi dengan melati dan veil',4),
+        P('ak-b','Detail hijab / veil',4,'1/1'),
+        P('ak-c','Sepatu',4,'1/1'),
+        T('ak-t2','Attire berwarna putih. Untuk kebaya CPW full payet dan ada buntut. Untuk bawahannya berwarna nude / champagne / coklat muda / light gold',8)]},
+      {id:'resepsi',title:'Attire Resepsi',items:[
+        P('rs-a','Busana resepsi, pasangan',4,'3/4'),P('rs-b','Pengantin wanita',4,'3/4'),P('rs-c','Pengantin pria',4,'3/4'),
+        T('rs-t','Attire berwarna sesuai tema, dengan full payet, melati dan siger Sunda',12,'center')]},
+      {id:'ortu',title:'Attire Orangtua',items:[
+        P('or-a','Busana orangtua',7,'4/3','Busana orangtua dan keluarga inti senada dengan palet; bahan batik atau kebaya, model sederhana'),
+        P('or-b','Detail busana',5,'3/4')]},
+      {id:'part-dekor',kind:'part',title:'Dekorasi & Suasana',sub:'Bagian 2',items:[]},
+      {id:'bouquet',title:'Hand Bouquet',items:[
+        P('hb-a','Buket opsi 1',4,'3/4','OPSI 1'),P('hb-b','Buket opsi 2',4,'3/4','OPSI 2')]},
+      {id:'gate',title:'Welcome Gate',items:[
+        P('wg-a','Welcome gate',6,'4/5'),
+        T('wg-t','Kain drap berwarna putih / beige dan bunga perpaduan warna hijau dan putih',6)]},
+      {id:'sign',title:'Welcome Sign',items:[
+        T('ws-t','Bunga sebelah kiri berwarna putih dengan dedaunan hijau.\n\nFont sama seperti pada gambar, tetap memakai kalimat “Here’s to forever and beyond”.',6),
+        P('ws-a','Welcome sign',6,'3/4')]},
+      {id:'pelaminan',title:'Dekorasi Pelaminan',items:[
+        P('pl-a','Backdrop pelaminan',6,'4/3'),P('pl-b','Detail bunga',3,'3/4'),P('pl-c','Sofa / kursi pengantin',3,'3/4'),
+        T('pl-t','Backdrop pelaminan dominan putih dengan tambahan daun dan bunga; sofa putih atau krem sebagai kursi pengantin',12,'center')]},
+      {id:'jalan',title:'Dekorasi Area Jalan',items:[
+        P('jl-a','Wood walkway',6,'4/3','Wood walkway (dibuat lengkungan seperti gambar)'),
+        P('jl-b','Titik bunga',6,'4/3','Titik bunga di area jalan, full putih')]},
+      {id:'meja',title:'Dekorasi Meja Akad',items:[
+        P('ma-a','Meja akad',7,'4/3','Meja akad full putih dengan bunga. Kursi akad kayu / cover putih'),
+        P('ma-b','Rangkaian bunga',5,'1/1','Rangkaian bunga senada dengan pelaminan')]},
+      {id:'kursi',title:'Kursi Tamu',items:[
+        P('kt-a','Kursi tamu opsi 1',6,'4/3','OPSI 1: kursi kayu panjang untuk akad'),
+        P('kt-b','Kursi tamu opsi 2',6,'4/3','OPSI 2: kursi dengan cover putih')]},
+      {id:'part-detail',kind:'part',title:'Detail & Kenangan',sub:'Bagian 3',items:[]},
+      {id:'undangan',title:'Undangan & Elemen Cetak',items:[
+        P('uv-a','Undangan & elemen cetak',8,'3/2'),
+        T('uv-t','Undangan digital dan cetak, nuansa senada palet. Elemen: amplop, tag, kartu RSVP',4)]},
+      {id:'souvenir',title:'Souvenir',items:[
+        P('sv-a','Souvenir',6,'1/1'),
+        T('sv-t','Konsep: [isi jenis souvenir, mis. box atau goodie bag]',6)]},
+      {id:'ring',title:'Ring & Box',items:[
+        P('rg-a','Ring box',6,'1/1'),P('rg-b','Cincin 1',3,'1/1'),P('rg-c','Cincin 2',3,'1/1'),
+        T('rg-t','Detail cincin pria dan wanita; box bernuansa garden dengan bunga senada tema',12,'center')]},
+      {id:'mahar',title:'Mahar Details',items:[
+        P('mh-a','Mahar',5,'4/5'),
+        T('mh-t','Mahar: [isi jenis mahar]. Ditata di papan akrilik putih dengan rangkaian bunga senada tema',7)]},
+      {id:'seserahan',title:'Hantaran / Seserahan',items:[
+        P('ss-a','Seserahan 1',4,'1/1'),P('ss-b','Seserahan 2',4,'1/1'),P('ss-c','Seserahan 3',4,'1/1'),
+        T('ss-t','Konsep: box atau keranjang seserahan senada palet. Isi seserahan: [daftar isi]',12,'center')]},
+      {id:'foto',title:'Fotografi & Videografi',items:[
+        P('ft-1','Momen 1',3,'3/4'),P('ft-2','Momen 2',3,'3/4'),P('ft-3','Momen 3',3,'3/4'),P('ft-4','Momen 4',3,'3/4'),
+        P('ft-5','Candid',4,'3/2'),P('ft-6','Direct couple',4,'3/2'),P('ft-7','Detail kecil',4,'3/2'),
+        T('ft-t','Moment candid · Direct couple · Details kecil · Momen akad',12,'center')]},
+      {id:'keluarga',title:'Busana Keluarga',items:[
+        P('bk-a','Busana keluarga',7,'4/3'),
+        T('bk-t','Dress code keluarga inti: [warna & model]. Hijab dan peci senada. Pria: batik atau baju koko senada',5)]},
+      {id:'bridesmaid',title:'Bridesmaid',items:[
+        P('bm-a','Bridesmaid 1',4,'3/4'),P('bm-b','Bridesmaid 2',4,'3/4'),
+        T('bm-t','Dress code: [warna & model], hijab senada, aksesori sederhana',4)]}
+    ]
+  };
+}
+
+/* ---------- State & penyimpanan ---------- */
+var state=null, preview=false, saveTimer=null, flashTimer=null;
+var PLAIN=(function(){var t=document.createElement('div');try{t.contentEditable='plaintext-only'}catch(e){}return t.contentEditable==='plaintext-only'})();
+
+function idb(){return new Promise(function(res,rej){var r=indexedDB.open('wedding-moodboard',1);r.onupgradeneeded=function(){r.result.createObjectStore('kv')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+function idbGet(){return idb().then(function(db){return new Promise(function(res,rej){var q=db.transaction('kv').objectStore('kv').get('state');q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}})})}
+function idbPut(v){return idb().then(function(db){return new Promise(function(res,rej){var t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,'state');t.oncomplete=function(){res()};t.onerror=function(){rej(t.error)};t.onabort=function(){rej(t.error)}})})}
+
+function setStatus(msg){statusEl.textContent=msg}
+function flash(msg,ms){setStatus(msg);clearTimeout(flashTimer);flashTimer=setTimeout(function(){setStatus(BASE_STATUS)},ms||3500)}
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(function(){
+    try{ idbPut(state).catch(function(){flash('Penyimpanan otomatis tidak tersedia. Pakai Unduh HTML untuk menyimpan.',6000)}) }
+    catch(e){ flash('Penyimpanan otomatis tidak tersedia. Pakai Unduh HTML untuk menyimpan.',6000) }
+  },500);
+}
+function readSeed(){try{var t=$('#seed').textContent.trim();if(!t||t==='null')return null;var o=JSON.parse(t);return o&&o.v===1?o:null}catch(e){return null}}
+
+/* ---------- Teks yang bisa diedit ---------- */
+function pastePlain(e){
+  e.preventDefault();
+  var txt=((e.clipboardData||window.clipboardData).getData('text/plain')||'');
+  var sel=window.getSelection(); if(!sel.rangeCount) return;
+  var r=sel.getRangeAt(0); r.deleteContents();
+  var node=document.createTextNode(txt); r.insertNode(node);
+  r.setStartAfter(node); r.collapse(true); sel.removeAllRanges(); sel.addRange(r);
+  e.target.dispatchEvent(new Event('input',{bubbles:true}));
+}
+function editable(tag,cls,ph,get,set,multi){
+  var n=el(tag,{class:cls+' ed','data-ph':ph,role:'textbox','aria-label':ph});
+  if(multi) n.setAttribute('aria-multiline','true');
+  n.textContent=get();
+  n.setAttribute('data-edit','1');
+  n.contentEditable=preview?'false':(PLAIN?'plaintext-only':'true');
+  n.addEventListener('input',function(){
+    var v=n.innerText.replace(/ /g,' ').replace(/\n$/,'');
+    if(v.trim()===''){v='';n.textContent=''}
+    set(multi?v:v.replace(/\n/g,' ')); save();
+  });
+  n.addEventListener('keydown',function(e){if(!multi&&e.key==='Enter'){e.preventDefault();n.blur()}});
+  n.addEventListener('paste',pastePlain);
+  return n;
+}
+function textOf(id,def){return Object.prototype.hasOwnProperty.call(state.texts,id)?state.texts[id]:def}
+
+/* ---------- Foto ---------- */
+var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg>';
+function processFile(file){
+  return new Promise(function(res,rej){
+    var url=URL.createObjectURL(file), img=new Image();
+    img.onload=function(){
+      try{
+        var s=Math.min(1,1400/Math.max(img.naturalWidth,img.naturalHeight));
+        var w=Math.max(1,Math.round(img.naturalWidth*s)), h=Math.max(1,Math.round(img.naturalHeight*s));
+        var c=document.createElement('canvas'); c.width=w; c.height=h;
+        var x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,w,h); x.drawImage(img,0,0,w,h);
+        URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg',0.82));
+      }catch(e){URL.revokeObjectURL(url);rej(e)}
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('decode'))};
+    img.src=url;
+  });
+}
+function paintSlot(box){
+  var id=box.dataset.id, label=box.dataset.label, url=state.photos[id];
+  var btn=$('.slot-btn',box), rm=$('.slot-rm',box);
+  btn.textContent='';
+  if(url){
+    box.classList.add('filled');
+    var im=el('img',{alt:label,src:url}); btn.appendChild(im);
+    btn.setAttribute('aria-label','Ganti foto: '+label);
+    if(!rm){rm=el('button',{type:'button',class:'slot-rm','aria-label':'Hapus foto '+label},'×');
+      rm.addEventListener('click',function(){delete state.photos[id];paintSlot(box);save()});box.appendChild(rm)}
+  }else{
+    box.classList.remove('filled');
+    btn.setAttribute('aria-label','Pilih foto: '+label);
+    var ic=el('span'); ic.innerHTML=ICON;
+    btn.appendChild(ic.firstChild);
+    btn.appendChild(el('span',null,label));
+    btn.appendChild(el('span',{class:'l2'},'Klik atau seret foto'));
+    if(rm) rm.remove();
+  }
+}
+function handleFiles(files,box){
+  var imgs=Array.prototype.slice.call(files).filter(function(f){return /^image\//.test(f.type)});
+  if(!imgs.length){flash('Pilih file gambar (JPG, PNG, atau WebP).');return Promise.resolve()}
+  var sec=box.closest('.sec'), slots=$$('.slot',sec), start=slots.indexOf(box), targets=[box];
+  for(var k=start+1;k<slots.length&&targets.length<imgs.length;k++){ if(!state.photos[slots[k].dataset.id]) targets.push(slots[k]); }
+  setStatus('Memproses foto…');
+  var chain=Promise.resolve(), ok=0, bad=0;
+  targets.forEach(function(t,i){
+    chain=chain.then(function(){return processFile(imgs[i])}).then(function(url){state.photos[t.dataset.id]=url;paintSlot(t);ok++},function(){bad++});
+  });
+  return chain.then(function(){
+    save();
+    var extra=imgs.length-targets.length;
+    var m=ok+' foto ditambahkan.';
+    if(bad) m+=' '+bad+' file tidak bisa dibaca (coba JPG atau PNG).';
+    if(extra>0) m+=' '+extra+' foto lain tidak muat di bagian ini.';
+    flash(m,5000);
+  });
+}
+function photoFig(it){
+  var box=el('div',{class:'slot','data-id':it.id,'data-label':it.label,style:'aspect-ratio:'+it.ar});
+  var btn=el('button',{type:'button',class:'slot-btn'});
+  var input=el('input',{type:'file',accept:'image/*',multiple:'multiple',hidden:'hidden',id:'f-'+it.id,tabindex:'-1','aria-hidden':'true'});
+  box.appendChild(btn); box.appendChild(input);
+  btn.addEventListener('click',function(){input.value='';input.click()});
+  input.addEventListener('change',function(){if(input.files&&input.files.length)handleFiles(input.files,box)});
+  box.addEventListener('dragover',function(e){if(preview)return;e.preventDefault();box.classList.add('drag')});
+  box.addEventListener('dragleave',function(){box.classList.remove('drag')});
+  box.addEventListener('drop',function(e){e.preventDefault();box.classList.remove('drag');if(!preview&&e.dataTransfer&&e.dataTransfer.files.length)handleFiles(e.dataTransfer.files,box)});
+  btn.addEventListener('paste',function(e){var f=e.clipboardData&&e.clipboardData.files;if(f&&f.length){e.preventDefault();handleFiles(f,box)}});
+  paintSlot(box);
+  var fig=el('div',{class:'it','style':'--c:'+it.c+';--cm:'+(it.c>=8?12:6)});
+  fig.appendChild(box);
+  if(it.cap!==null){
+    fig.appendChild(editable('p','cap','Tulis catatan…',function(){return textOf(it.id+'-cap',it.cap)},function(v){state.texts[it.id+'-cap']=v},true));
+  }
+  return fig;
+}
+
+/* ---------- Palet ---------- */
+function palFull(){
+  var wrap=el('div',{class:'pal-full'});
+  state.palette.forEach(function(p,i){
+    var sw=el('label',{class:'sw','data-pal':i,style:'background:'+p.hex});
+    var inp=el('input',{type:'color',value:p.hex,id:'pc-'+i,'aria-label':'Pilih warna '+(p.name||('ke-'+(i+1)))});
+    inp.addEventListener('input',function(){
+      p.hex=inp.value.toUpperCase();
+      $$('[data-pal="'+i+'"]').forEach(function(n){n.style.background=p.hex});
+      $$('[data-hexof="'+i+'"]').forEach(function(n){n.textContent=p.hex});
+      save();
+    });
+    sw.appendChild(inp);
+    var txt=el('div',{style:'min-width:0'});
+    txt.appendChild(editable('p','pal-name','Nama warna',function(){return p.name},function(v){p.name=v},false));
+    txt.appendChild(el('p',{class:'pal-hex','data-hexof':i},p.hex));
+    wrap.appendChild(el('div',{class:'pal-row'},sw,txt));
+  });
+  return wrap;
+}
+function palStrip(){
+  var w=el('div',{class:'pal-strip','aria-hidden':'true'});
+  state.palette.forEach(function(p,i){w.appendChild(el('span',{class:'sw','data-pal':i,style:'background:'+p.hex}))});
+  return w;
+}
+
+/* ---------- Bagian ---------- */
+var confirmTimers={};
+function tools(i,s){
+  var t=el('div',{class:'sec-tools'});
+  var up=el('button',{type:'button','aria-label':'Naikkan bagian'},'↑'), dn=el('button',{type:'button','aria-label':'Turunkan bagian'},'↓');
+  var rm=el('button',{type:'button','aria-label':'Hapus bagian '+s.title},'×');
+  if(i<=1) up.disabled=true; if(i>=state.sections.length-1) dn.disabled=true;
+  up.addEventListener('click',function(){swap(i,i-1)}); dn.addEventListener('click',function(){swap(i,i+1)});
+  rm.addEventListener('click',function(){
+    if(rm.classList.contains('confirm')){
+      clearTimeout(confirmTimers[s.id]);
+      s.items.forEach(function(it){delete state.photos[it.id];delete state.texts[it.id];delete state.texts[it.id+'-cap']});
+      state.sections.splice(i,1); render(); save();
+    }else{
+      rm.classList.add('confirm'); rm.textContent='Hapus bagian?';
+      confirmTimers[s.id]=setTimeout(function(){rm.classList.remove('confirm');rm.textContent='×'},3500);
+    }
+  });
+  t.appendChild(up);t.appendChild(dn);t.appendChild(rm);
+  return t;
+}
+function swap(a,b){
+  if(b<1||b>=state.sections.length||a<1) return;
+  var t=state.sections[a];state.sections[a]=state.sections[b];state.sections[b]=t;
+  render();save();
+}
+function buildSection(s,i){
+  if(s.kind==='cover'){
+    var c=el('section',{class:'sec cover','data-sid':s.id});
+    var g=el('div',{class:'cover-grid'});
+    var tx=el('div',{class:'cover-text'});
+    tx.appendChild(editable('h1','','Judul moodboard',function(){return textOf('cover-title',s.title)},function(v){state.texts['cover-title']=v},false));
+    tx.appendChild(editable('p','names','Nama pasangan',function(){return textOf('cover-names','Ahmad & Aini')},function(v){state.texts['cover-names']=v},false));
+    tx.appendChild(editable('p','date','Tanggal acara',function(){return textOf('cover-date','[TANGGAL ACARA]')},function(v){state.texts['cover-date']=v},false));
+    var ph=el('div',{class:'cover-photo'});
+    var fig=photoFig({id:'cover-photo',label:'Foto sampul / inspirasi utama',c:5,ar:'4/5',cap:null});
+    ph.appendChild(fig.firstChild);
+    g.appendChild(tx);g.appendChild(ph);c.appendChild(g);
+    return c;
+  }
+  var sec=el('section',{class:'sec'+(s.kind==='part'?' part':''),'data-sid':s.id});
+  sec.appendChild(tools(i,s));
+  sec.appendChild(editable('h2','title','Judul bagian',function(){return s.title},function(v){s.title=v},false));
+  if(s.kind==='part'){
+    sec.appendChild(editable('p','sub','Keterangan bagian',function(){return textOf(s.id+'-sub',s.sub||'')},function(v){state.texts[s.id+'-sub']=v},false));
+    return sec;
+  }
+  var grid=el('div',{class:'grid'});
+  s.items.forEach(function(it){
+    if(it.k==='p'){grid.appendChild(photoFig(it))}
+    else if(it.k==='t'){
+      var w=el('div',{class:'it','style':'--c:'+it.c+';--cm:12'});
+      var n=editable('p','txt al-'+it.align,'Tulis catatan…',function(){return textOf(it.id,it.text)},function(v){state.texts[it.id]=v},true);
+      w.appendChild(n);grid.appendChild(w);
+    }else if(it.k==='pal'){
+      var w2=el('div',{class:'it','style':'--c:'+it.c+';--cm:'+(it.mode==='strip'?4:12)});
+      w2.appendChild(it.mode==='strip'?palStrip():palFull());grid.appendChild(w2);
+    }
+  });
+  sec.appendChild(grid);
+  return sec;
+}
+function render(){
+  board.textContent='';
+  state.sections.forEach(function(s,i){board.appendChild(buildSection(s,i))});
+  applyTheme(); applyPreview();
+}
+
+/* ---------- Tema & mode ---------- */
+function rgba(hex,a){
+  var h=String(hex).replace('#','');if(h.length===3)h=h.split('').map(function(c){return c+c}).join('');
+  var n=parseInt(h,16);return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')';
+}
+function applyTheme(){
+  var t=state.theme;
+  board.style.setProperty('--bg',t.bg);board.style.setProperty('--ink',t.ink);board.style.setProperty('--head',t.head);
+  board.style.setProperty('--soft',rgba(t.ink,.07));board.style.setProperty('--soft2',rgba(t.ink,.12));board.style.setProperty('--soft3',rgba(t.ink,.18));
+  board.style.setProperty('--edge',rgba(t.ink,.38));board.style.setProperty('--rule',rgba(t.ink,.18));
+  $('#c-bg').value=t.bg;$('#c-ink').value=t.ink;$('#c-head').value=t.head;
+}
+function applyPreview(){
+  board.classList.toggle('preview',preview);
+  $('#b-preview').setAttribute('aria-pressed',preview?'true':'false');
+  $('#add-row').hidden=preview;
+  $$('.ed',board).forEach(function(n){n.contentEditable=preview?'false':(PLAIN?'plaintext-only':'true')});
+}
+
+/* ---------- Unduh ---------- */
+function buildExport(){
+  var seed=JSON.stringify(state).replace(/</g,'\\u003c');
+  var css=$('#app-css').textContent, js=$('#app-js').textContent;
+  return '<!doctype html>\n<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
+    '<title>Wedding moodboard</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="'+FONTS+'">'+
+    '<style id="app-css">'+css+'</style></head><body><div id="app">'+SHELL+'</div>'+
+    '<script type="application/json" id="seed">'+seed+'<'+'/script>'+
+    '<script id="app-js">'+js+'<'+'/script></body></html>';
+}
+/* Di halaman artifact: pakai fitur unduh viewer. Di file HTML mandiri: unduhan biasa dari browser. */
+function getSaver(){
+  var cl=window.claude;
+  if(cl&&cl.use) return cl.use('downloads').then(function(dl){return dl||null});
+  return Promise.resolve({save:function(r){
+    var blob=(r.data instanceof Blob)?r.data:new Blob([r.data],{type:'text/html'});
+    var url=URL.createObjectURL(blob), a=document.createElement('a');
+    a.href=url;a.download=r.filename;document.body.appendChild(a);a.click();
+    setTimeout(function(){a.remove();URL.revokeObjectURL(url)},1500);
+    return Promise.resolve({status:'saved'});
+  }});
+}
+function doExport(){
+  getSaver().then(function(dl){
+    if(!dl){flash('Unduh tidak tersedia di tampilan ini.');return}
+    return dl.save({filename:'wedding-moodboard.html',data:buildExport()}).then(function(){flash('File HTML disimpan. Buka file itu untuk melanjutkan mengedit.',5000)},function(err){
+      flash(err&&err.code==='declined'?'Unduhan dibatalkan.':'Unduhan gagal'+(err&&err.message?': '+err.message:'.'),5000);
+    });
+  });
+}
+
+/* ---------- PDF: satu bagian = satu halaman ---------- */
+var LIBS={h2c:'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',pdf:'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'};
+function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=function(){rej(new Error('load'))};document.head.appendChild(s)})}
+function loadPdfLibs(){
+  var a=window.html2canvas?Promise.resolve():loadScript(LIBS.h2c);
+  return a.then(function(){return (window.jspdf&&window.jspdf.jsPDF)?null:loadScript(LIBS.pdf)});
+}
+var pdfBusy=false;
+function doPdf(){
+  if(pdfBusy) return;
+  pdfBusy=true;
+  var btn=$('#b-pdf'), label=btn.textContent; btn.disabled=true;
+  var wasPreview=preview;
+  getSaver().then(function(dl){
+    if(!dl) throw {code:'unavailable'};
+    setStatus('Menyiapkan PDF…');
+    return loadPdfLibs().then(function(){
+      preview=true;applyPreview();
+      return (document.fonts&&document.fonts.ready)||null;
+    }).then(function(){
+      var secs=$$('.sec',board), pdf=null, bg=board.style.getPropertyValue('--bg')||'#fff';
+      var chain=Promise.resolve();
+      secs.forEach(function(s,i){
+        chain=chain.then(function(){
+          btn.textContent='PDF '+(i+1)+'/'+secs.length;
+          return window.html2canvas(s,{scale:2,backgroundColor:bg,useCORS:true,logging:false,windowWidth:1000,scrollX:0,scrollY:-window.scrollY});
+        }).then(function(cv){
+          var w=Math.round(cv.width/2), h=Math.round(cv.height/2), o=h>=w?'p':'l';
+          if(!pdf){pdf=new window.jspdf.jsPDF({unit:'px',format:[w,h],orientation:o,hotfixes:['px_scaling'],compress:true})}
+          else{pdf.addPage([w,h],o)}
+          pdf.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',0,0,w,h);
+        });
+      });
+      return chain.then(function(){return pdf.output('blob')});
+    }).then(function(blob){
+      return dl.save({filename:'wedding-moodboard.pdf',data:blob});
+    });
+  }).then(function(){
+    flash('PDF disimpan.',4000);
+  },function(err){
+    var c=err&&err.code;
+    flash(c==='declined'?'Unduhan dibatalkan.':(c==='unavailable'?'Unduh tidak tersedia di tampilan ini.':'PDF gagal dibuat. Periksa koneksi internet lalu coba lagi.'),6000);
+  }).then(function(){
+    preview=wasPreview;applyPreview();btn.disabled=false;btn.textContent=label;pdfBusy=false;
+  });
+}
+
+/* ---------- Init ---------- */
+function bind(){
+  $$('[data-preset]').forEach(function(b){b.addEventListener('click',function(){
+    state.theme=Object.assign({},PRESETS[b.dataset.preset]);applyTheme();save();
+  })});
+  [['c-bg','bg'],['c-ink','ink'],['c-head','head']].forEach(function(p){
+    $('#'+p[0]).addEventListener('input',function(e){state.theme[p[1]]=e.target.value.toUpperCase();applyTheme();save()});
+  });
+  $('#b-preview').addEventListener('click',function(){preview=!preview;applyPreview()});
+  $('#b-export').addEventListener('click',doExport);
+  $('#b-pdf').addEventListener('click',doPdf);
+  var rs=$('#b-reset'), rt=null;
+  rs.addEventListener('click',function(){
+    if(rs.dataset.confirm){
+      clearTimeout(rt);delete rs.dataset.confirm;rs.textContent='Atur ulang';
+      state=defaultState();render();save();flash('Moodboard dikembalikan ke template awal.');
+    }else{
+      rs.dataset.confirm='1';rs.textContent='Yakin? Foto dan teks hilang';
+      rt=setTimeout(function(){delete rs.dataset.confirm;rs.textContent='Atur ulang'},4000);
+    }
+  });
+  $('#add-sec').addEventListener('click',function(){
+    var id='s'+Date.now().toString(36);
+    state.sections.push({id:id,title:'Bagian baru',items:[
+      P(id+'-1','Foto 1',4,'3/4'),P(id+'-2','Foto 2',4,'3/4'),P(id+'-3','Foto 3',4,'3/4'),
+      T(id+'-t','Tulis catatan untuk bagian ini',12,'center')]});
+    render();save();
+    var last=board.lastElementChild; if(last&&last.scrollIntoView) last.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+}
+function start(saved){
+  var seed=readSeed();
+  state=(saved&&saved.v===1)?saved:(seed||defaultState());
+  bind();render();setStatus(BASE_STATUS);
+  function showDl(){$('#b-export').hidden=false;$('#b-pdf').hidden=false}
+  try{
+    if(window.claude&&window.claude.use){
+      window.claude.use('downloads').then(function(dl){if(dl)showDl()},function(){});
+    }else{showDl()}
+  }catch(e){showDl()}
+}
+var done=false;
+function go(saved){if(done)return;done=true;start(saved)}
+try{ idbGet().then(go,function(){go(null)}) }catch(e){ go(null) }
+setTimeout(function(){go(null)},2500);
+})();
+</script>
+
+</body></html>
